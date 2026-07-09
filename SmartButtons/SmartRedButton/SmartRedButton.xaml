@@ -1,0 +1,108 @@
+<UserControl
+    x:Class="DevEnvironment1.DeveloperScripts.SmartRedButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Name="Root"
+    xmlns:Skynet="using:DevEnvironment1.DeveloperScripts"
+    mc:Ignorable="d"
+    Width="{x:Bind Width, Mode=OneWay}"
+    Height="{x:Bind Height, Mode=OneWay}">
+
+    <UserControl.Resources>
+        <Style x:Key="BoldContentStyle" TargetType="ContentPresenter">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Border
+            x:Name="MainBorder"
+            Width="{Binding Width, ElementName=Root}"
+            Height="{Binding Height, ElementName=Root}"
+            BorderThickness="1.5"
+            CornerRadius="10"
+            PointerEntered="PointerEntered"
+            PointerExited="PointerExited"
+            PointerPressed="PointerPressed"
+            PointerReleased="PointerReleased">
+
+            <!--  GOLD BORDER - This is transparent to allow shine to show through -->
+            <Border.BorderBrush>
+                <LinearGradientBrush x:Name="GoldBorderBrush" StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0" Color="#77530A" />
+                    <GradientStop Offset="0.3" Color="#FFD277" />
+                    <GradientStop Offset="0.6" Color="#77530A" />
+                    <GradientStop Offset="1" Color="#FFD277" />
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+
+            <!--  BACKGROUND - Solid dark red (not too dark, not too light) -->
+            <Border.Background>
+                <SolidColorBrush Color="#8B0000"/>
+                <!-- Dark Red - Perfect medium shade -->
+            </Border.Background>
+
+            <!--  PRESS SCALE  -->
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="PressScale" />
+            </Border.RenderTransform>
+
+            <Grid x:Name="InnerGrid">
+
+                <!--  BACKGROUND GLOW (animates opacity) - Same as green button -->
+                <Rectangle
+                    x:Name="BackgroundGlow"
+                    IsHitTestVisible="False"
+                    Opacity="0">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Offset="0" Color="#33FFD277" />
+                            <GradientStop Offset="0.5" Color="#88FFD277" />
+                            <GradientStop Offset="1" Color="#33FFD277" />
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!--  MOVING SHINE LAYER - Same opacity as green button -->
+                <Rectangle
+                    x:Name="ShineLayer"
+                    IsHitTestVisible="False"
+                    Opacity="0.8">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <!--  5 stops for a nice concentrated band - SAME COLORS AS GREEN BUTTON -->
+                            <GradientStop x:Name="GS1" Offset="-1.0" Color="#00FFD277" />
+                            <GradientStop x:Name="GS2" Offset="-0.6" Color="#66FFD277" />
+                            <GradientStop x:Name="GS3" Offset="-0.2" Color="#FFFFD277" />
+                            <GradientStop x:Name="GS4" Offset="0.2" Color="#66FFD277" />
+                            <GradientStop x:Name="GS5" Offset="0.6" Color="#00FFD277" />
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!--  CONTENT AREA - Semi-transparent red overlay -->
+                <Border
+                    x:Name="ContentOverlay"
+                    Margin="2"
+                    CornerRadius="8">
+                    <Border.Background>
+                        <!-- Semi-transparent red overlay (same opacity as green button) -->
+                        <SolidColorBrush Color="#C08B0000"/>
+                    </Border.Background>
+
+                    <!--  CONTENT  -->
+                    <ContentPresenter
+                        x:Name="ButtonContent"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource BoldContentStyle}"
+                        Content="{x:Bind Content, Mode=OneWay}" />
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
